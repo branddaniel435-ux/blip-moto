@@ -3,6 +3,9 @@
 Clickable, responsive prototype of the homepage from the BLIP Brand & Website Kit.
 Design source: Figma file **"BLIP Moto — Website Prototype"** (same colours, fonts and components).
 
+**Live test site (public):** https://branddaniel435-ux.github.io/blip-moto/
+Source repo: https://github.com/branddaniel435-ux/blip-moto. Push changes to `main` and the site updates in about a minute.
+
 ## Run it
 Open `index.html` in a browser, or serve the folder:
 
@@ -35,7 +38,7 @@ If they fail to load, or the visitor has "reduce motion" turned on, the page sti
 ## Placeholders to replace before launch
 | Item | Where |
 |---|---|
-| **Hero video (stock clip from Mixkit, free licence)**. The kit says real riding footage only, so swap in BLIP's own | `data-src-desktop` / `data-src-mobile` / `poster` on the `<video>` in `index.html`. Keep it short (6–12 s), muted, under ~4 MB on mobile |
+| **Hero riding reel (stock clips)**. The kit says real riding footage only, so swap in BLIP's own. Current clips: Pixabay 213622 (jump), 211534 (roost), 10797 (track), 166865 (sunset), all under the Pixabay Content License; Mixkit 43095 (dirt) and 43103 (wheelie) under the Mixkit Free License | Save each as `media/reel-<name>.mp4` plus a `.jpg` still, then list the names in `REELS` in `js/motion.js` (separate desktop and phone playlists; phones suit vertical clips). Keep clips 5–8 s, muted, 720p, about 2 MB or less |
 | Free-delivery amount (R1 500) | announcement bar, `index.html` |
 | Product names, prices, colourways | `PRODUCTS` in `js/blip.js` |
 | Story copy and the @blipmoto handle | Story and Social sections |

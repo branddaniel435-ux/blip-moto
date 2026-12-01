@@ -14,28 +14,85 @@
   const isMobile = () => window.matchMedia('(max-width: 760px)').matches;
   const hasGsap = !!(window.gsap && window.ScrollTrigger);
 
-  /* ---------------- Hero video ---------------- */
-  const video = $('[data-hero-video]');
+  /* ---------------- Hero riding reel ----------------
+     Two stacked <video>s crossfade through a playlist. Phones get the vertical
+     jump clip first; desktop gets landscape clips only. Files: media/reel-<name>.mp4 + .jpg */
+  const REELS = {
+    desktop: ['roost', 'dirt', 'track', 'wheelie', 'sunset'],
+    mobile:  ['jump-portrait', 'roost', 'dirt', 'sunset'],
+  };
+  const NAMES = { 'jump-portrait': 'Send it', roost: 'Roost', dirt: 'Full throttle', track: 'Track day', wheelie: 'Wheelie', sunset: 'Golden hour' };
+  const FADE = 0.9; // seconds of crossfade
+  const vids = $$('[data-hero-video]');
   const toggle = $('[data-video-toggle]');
-  if (video) {
-    video.src = isMobile() ? video.dataset.srcMobile : video.dataset.srcDesktop;
-    const markPlaying = () => video.classList.add('is-playing');
-    video.addEventListener('playing', markPlaying);
-    video.addEventListener('loadeddata', markPlaying);
-    const setBtn = paused => {
-      toggle.classList.toggle('is-paused', paused);
-      toggle.setAttribute('aria-label', paused ? 'Play background video' : 'Pause background video');
-    };
-    if (reduce) { video.removeAttribute('autoplay'); video.pause(); setBtn(true); video.classList.add('is-playing'); }
-    else video.play().catch(() => setBtn(true));
+  const bars = $('[data-reel-bars]');
+  const reel = { list: [], i: 0, a: 0, paused: reduce, switching: false, onScreen: true, raf: 0 };
+  const pad = n => String(n).padStart(2, '0');
+  const src = n => `media/reel-${n}.mp4`;
+
+  const setBtn = paused => {
+    toggle.classList.toggle('is-paused', paused);
+    toggle.setAttribute('aria-label', paused ? 'Play background video' : 'Pause background video');
+  };
+  function label() {
+    $('[data-reel-count]').textContent = `${pad(reel.i + 1)} / ${pad(reel.list.length)}`;
+    $('[data-reel-name]').textContent = NAMES[reel.list[reel.i]];
+    $$('i', bars).forEach((b, k) => { b.classList.toggle('is-done', k < reel.i); b.classList.toggle('is-on', k === reel.i); if (k !== reel.i) b.style.setProperty('--p', k < reel.i ? 1 : 0); });
+  }
+  function tick() {
+    const v = vids[reel.a];
+    if (v.duration) {
+      const bar = $$('i', bars)[reel.i];
+      if (bar) bar.style.setProperty('--p', Math.min(1, v.currentTime / v.duration));
+      if (!reel.switching && v.currentTime > v.duration - FADE) go(reel.i + 1);
+    }
+    reel.raf = requestAnimationFrame(tick);
+  }
+  function play() {
+    if (reel.paused || !reel.onScreen) return;
+    vids[reel.a].play().catch(() => { reel.paused = true; setBtn(true); });
+    cancelAnimationFrame(reel.raf); reel.raf = requestAnimationFrame(tick);
+  }
+  function stop() { vids.forEach(v => v.pause()); cancelAnimationFrame(reel.raf); }
+  function go(to) {
+    const n = reel.list.length;
+    to = ((to % n) + n) % n;
+    const cur = vids[reel.a], nxt = vids[1 - reel.a];
+    reel.switching = true;
+    const next = reel.list[to];
+    if (!nxt.src.endsWith(src(next))) { nxt.src = src(next); nxt.poster = `media/reel-${next}.jpg`; }
+    nxt.currentTime = 0;
+    nxt.classList.add('is-active'); cur.classList.remove('is-active');
+    if (!reel.paused) nxt.play().catch(() => {});
+    reel.a = 1 - reel.a; reel.i = to; label();
+    setTimeout(() => {
+      cur.pause();
+      const after = reel.list[(reel.i + 1) % n];      // preload the clip after this one
+      cur.src = src(after); cur.poster = `media/reel-${after}.jpg`; cur.load();
+      reel.switching = false;
+    }, FADE * 1000);
+  }
+  function build() {
+    reel.list = isMobile() ? REELS.mobile : REELS.desktop;
+    reel.i = 0; reel.a = 0;
+    bars.innerHTML = reel.list.map((n, k) => `<button type="button" aria-label="Play clip ${k + 1}: ${NAMES[n]}"><i></i></button>`).join('');
+    vids[0].src = src(reel.list[0]); vids[0].poster = `media/reel-${reel.list[0]}.jpg`;
+    vids[1].src = src(reel.list[1]); vids[1].poster = `media/reel-${reel.list[1]}.jpg`; vids[1].load();
+    vids[0].classList.add('is-active'); vids[1].classList.remove('is-active');
+    label(); play();
+  }
+  if (vids.length === 2) {
+    build();
+    if (reduce) setBtn(true);
+    bars.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; go([...bars.children].indexOf(b)); play(); });
     toggle.addEventListener('click', () => {
-      if (video.paused) { video.play(); setBtn(false); } else { video.pause(); setBtn(true); }
+      reel.paused = !reel.paused; setBtn(reel.paused);
+      reel.paused ? stop() : play();
     });
     // Save data/battery: pause when the hero is off screen
-    new IntersectionObserver(([e]) => {
-      if (toggle.classList.contains('is-paused')) return;
-      e.isIntersecting ? video.play().catch(() => {}) : video.pause();
-    }).observe(video);
+    new IntersectionObserver(([e]) => { reel.onScreen = e.isIntersecting; reel.onScreen ? play() : stop(); }).observe($('[data-hero]'));
+    // Switch playlist when crossing the phone breakpoint
+    window.matchMedia('(max-width: 760px)').addEventListener('change', () => { stop(); build(); });
   }
 
   const intro = $('[data-intro]');

@@ -99,12 +99,14 @@
   <!-- 3 · Hero -->
   <section class="hero" data-hero>
     <div class="hero__media" data-hero-media>
-      <!-- PLACEHOLDER stock clip (Mixkit Free License). Swap for BLIP's own riding footage before launch. -->
-      <video class="hero__video" data-hero-video autoplay muted loop playsinline preload="auto"
-             poster="media/hero-ride-poster.jpg"
-             data-src-desktop="media/hero-ride-720.mp4"
-             data-src-mobile="media/hero-ride-720.mp4"
-             aria-hidden="true"></video>
+      <!-- PLACEHOLDER riding reel: free-licence stock clips (Pixabay Content License + Mixkit Free License).
+           Swap for BLIP's own footage before launch: the playlist lives in REELS in js/motion.js. -->
+      <video class="hero__video is-active" data-hero-video muted playsinline preload="auto" poster="media/reel-roost.jpg" aria-hidden="true"></video>
+      <video class="hero__video" data-hero-video muted playsinline preload="auto" aria-hidden="true"></video>
+    </div>
+    <div class="reel" data-reel aria-label="Riding reel">
+      <p class="reel__label"><span data-reel-count>01 / 05</span> <b data-reel-name>Roost</b></p>
+      <div class="reel__bars" data-reel-bars></div>
     </div>
     <div class="hero__shade"></div>
     <div class="hero__grain" aria-hidden="true"></div>

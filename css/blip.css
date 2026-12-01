@@ -631,3 +631,27 @@ html[data-accent="neon"]        { --accent: var(--hot-pink); }
 @media (prefers-reduced-motion: reduce) { .sheet, .drawer, .backdrop { transition: none; } }
 
 [hidden] { display: none !important; }
+
+/* ==========================================================
+   Hero riding reel: two stacked videos crossfade
+   ========================================================== */
+.hero__video { transition: opacity .9s ease; }
+.hero__video.is-active { opacity: 1; }
+
+.reel { position: absolute; z-index: 2; right: calc(var(--gutter) + 56px); bottom: 30px; display: grid; gap: 8px; justify-items: end; }
+.reel__label { font: 800 11px/1 var(--font-body); letter-spacing: .18em; text-transform: uppercase; color: var(--chrome); display: flex; gap: 10px; }
+.reel__label b { color: var(--white); font-weight: 800; }
+.reel__bars { display: flex; gap: 6px; }
+.reel__bars button { padding: 8px 0; }
+.reel__bars i { position: relative; display: block; width: 34px; height: 3px; border-radius: 2px; background: rgba(255,255,255,.28); overflow: hidden; }
+.reel__bars i::after { content: ""; position: absolute; inset: 0; background: var(--accent); transform-origin: left; transform: scaleX(var(--p, 0)); }
+.reel__bars i.is-done::after { transform: scaleX(1); }
+.reel__bars button:hover i { background: rgba(255,255,255,.5); }
+
+@media (max-width: 760px) {
+  .reel { right: auto; left: 16px; top: 22px; bottom: auto; justify-items: start; }
+  .reel__bars i { width: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__video:not(.is-active) { opacity: 0 !important; }
+}
