@@ -709,3 +709,7 @@ html[data-accent="neon"]        { --accent: var(--hot-pink); }
 @media (min-width: 900px) and (max-width: 1100px) {
   #new-drop .grid--4 { grid-template-columns: repeat(4, 1fr); }
 }
+
+/* Story: night-arena backflip loop, framed on the riders */
+.story__photo { background-color: #05060a; background-position: 52% 35%; }
+.story__photo .tile-video { object-position: 52% 35%; }
