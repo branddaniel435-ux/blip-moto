@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BLIP Moto</title>
+  <meta name="description" content="BLIP Moto: MX gloves, jerseys and pants in six colourways. Braap responsibly.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/blip.css">
+</head>
+<body>
+
+<!-- Inline icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 7a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4V8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 2.5 2.5 4.5 5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Intro (plays once per visit) -->
+<div class="intro" data-intro aria-hidden="true">
+  <div class="intro__badge"><span class="intro__lines"><i></i><i></i><i></i></span><span class="intro__word">BLIP</span></div>
+  <div class="intro__bar"><i data-intro-bar></i></div>
+</div>
+<div class="progress" aria-hidden="true"><i data-progress></i></div>
+
+<!-- 1 · Announcement bar -->
+<div class="announce">Free delivery over R1&nbsp;500 <span aria-hidden="true">·</span> Braap responsibly</div>
+
+<!-- 2 · Header -->
+<header class="header" id="top">
+  <div class="header__inner wrap">
+    <button class="icon-btn header__menu" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-open>
+      <svg><use href="#i-menu"/></svg>
+    </button>
+
+    <a href="#top" class="logo-compact" aria-label="BLIP home">BLIP</a>
+
+    <nav class="nav" aria-label="Main">
+      <a href="#new-drop">Shop all</a>
+      <a href="#gear" data-gear="gloves">Gloves</a>
+      <a href="#gear" data-gear="jerseys">Jerseys</a>
+      <a href="#colourways">Colourways</a>
+      <a href="#story">Ride with us</a>
+    </nav>
+
+    <div class="header__actions">
+      <button class="icon-btn" aria-label="Search"><svg><use href="#i-search"/></svg></button>
+      <button class="icon-btn hide-sm" aria-label="Account"><svg><use href="#i-user"/></svg></button>
+      <button class="icon-btn cart" aria-label="Cart, 0 items">
+        <svg><use href="#i-cart"/></svg><span class="cart__count" data-cart-count data-zero>0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<div class="mmenu" id="mobile-menu" hidden>
+  <div class="mmenu__head">
+    <button class="icon-btn" aria-label="Close menu" data-menu-close><svg><use href="#i-close"/></svg></button>
+    <span class="logo-compact">BLIP</span>
+    <span style="width:40px"></span>
+  </div>
+  <nav class="mmenu__links" aria-label="Mobile">
+    <a href="#new-drop">Shop all <svg><use href="#i-arrow"/></svg></a>
+    <a href="#gear">Gloves <svg><use href="#i-arrow"/></svg></a>
+    <a href="#gear">Jerseys <svg><use href="#i-arrow"/></svg></a>
+    <a href="#gear">Pants <svg><use href="#i-arrow"/></svg></a>
+    <a href="#colourways">Colourways <svg><use href="#i-arrow"/></svg></a>
+    <div class="chips">
+      <button class="chip cw-stealth" data-filter="stealth">Stealth</button>
+      <button class="chip cw-volt" data-filter="volt">Volt</button>
+      <button class="chip cw-classic" data-filter="classic">Classic</button>
+      <button class="chip cw-rose" data-filter="rose">Rosé</button>
+      <button class="chip cw-ultraviolet" data-filter="ultraviolet">Ultraviolet</button>
+      <button class="chip cw-neon" data-filter="neon">Neon Split</button>
+    </div>
+    <a href="#story">Ride with us <svg><use href="#i-arrow"/></svg></a>
+  </nav>
+  <div class="mmenu__foot">
+    <a class="btn btn--primary" href="#new-drop">Shop the drop</a>
+    <a class="btn btn--outline" href="#waitlist">Join the waitlist</a>
+    <p class="mmenu__social"><a href="#social">Instagram</a><a href="#social">TikTok</a><a href="#social" class="volt">@blipmoto</a></p>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- 3 · Hero -->
+  <section class="hero" data-hero>
+    <div class="hero__media" data-hero-media>
+      <!-- PLACEHOLDER stock clip (Mixkit Free License). Swap for BLIP's own riding footage before launch. -->
+      <video class="hero__video" data-hero-video autoplay muted loop playsinline preload="auto"
+             poster="media/hero-ride-poster.jpg"
+             data-src-desktop="media/hero-ride-720.mp4"
+             data-src-mobile="media/hero-ride-720.mp4"
+             aria-hidden="true"></video>
+    </div>
+    <div class="hero__shade"></div>
+    <div class="hero__grain" aria-hidden="true"></div>
+    <div class="wordmark hero__wordmark" aria-hidden="true"><span class="wordmark__lines"><i></i><i></i><i></i></span>BLIP</div>
+    <div class="wrap hero__content" data-hero-content>
+      <p class="label label--volt" data-hero-item><span class="dot"></span>Drop 01 · MX gear</p>
+      <h1 class="hero__title" data-split aria-label="Send it.">Send it.</h1>
+      <p class="lead" data-hero-item>Gloves, jerseys and pants built for the track, in six colourways made to be seen. Drop 01 lands soon.</p>
+      <div class="btn-row" data-hero-item>
+        <a class="btn btn--primary" href="#new-drop" data-magnetic>Shop the drop</a>
+        <a class="btn btn--outline" href="#waitlist" data-magnetic>Join the waitlist</a>
+      </div>
+    </div>
+    <button class="hero__sound" type="button" data-video-toggle aria-label="Pause background video"><span></span><span></span></button>
+    <a class="hero__cue" href="#colourways" aria-label="Scroll down"><span>Scroll</span><i></i></a>
+  </section>
+
+  <!-- Speed strip -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track" data-marquee>
+      <span>Send it</span><b>✦</b><span>Braap responsibly</span><b>✦</b><span>Drop 01</span><b>✦</b><span>Six colourways</span><b>✦</b><span>#SendItWithBlip</span><b>✦</b>
+      <span>Send it</span><b>✦</b><span>Braap responsibly</span><b>✦</b><span>Drop 01</span><b>✦</b><span>Six colourways</span><b>✦</b><span>#SendItWithBlip</span><b>✦</b>
+    </div>
+  </div>
+
+  <!-- 4 · Shop by colourway -->
+  <section class="section" id="colourways">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="label label--volt">Find your colours</p><h2>Shop by colourway</h2></div>
+        <a class="link" href="#new-drop" data-filter="all">All colourways <svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="grid grid--6">
+        <button class="cw-tile cw-stealth" data-filter="stealth"><span class="sw"><i class="c-ink"></i><i class="c-chrome"></i></span><span class="cw-tile__name">Stealth</span><span class="cw-tile__cta">Shop colourway <svg><use href="#i-arrow"/></svg></span></button>
+        <button class="cw-tile cw-volt" data-filter="volt"><span class="sw"><i class="c-volt"></i><i class="c-ink"></i></span><span class="cw-tile__name">Volt</span><span class="cw-tile__cta">Shop colourway <svg><use href="#i-arrow"/></svg></span></button>
+        <button class="cw-tile cw-classic" data-filter="classic"><span class="sw"><i class="c-white"></i><i class="c-ink"></i></span><span class="cw-tile__name">Classic</span><span class="cw-tile__cta">Shop colourway <svg><use href="#i-arrow"/></svg></span></button>
+        <button class="cw-tile cw-rose" data-filter="rose"><span class="sw"><i class="c-rose"></i><i class="c-ink"></i></span><span class="cw-tile__name">Rosé</span><span class="cw-tile__cta">Shop colourway <svg><use href="#i-arrow"/></svg></span></button>
+        <button class="cw-tile cw-ultraviolet" data-filter="ultraviolet"><span class="sw"><i class="c-uv"></i><i class="c-lav"></i></span><span class="cw-tile__name">Ultraviolet</span><span class="cw-tile__cta">Shop colourway <svg><use href="#i-arrow"/></svg></span></button>
+        <button class="cw-tile cw-neon" data-filter="neon"><span class="sw"><i class="c-pink"></i><i class="c-violet"></i></span><span class="cw-tile__name">Neon Split</span><span class="cw-tile__cta">Shop colourway <svg><use href="#i-arrow"/></svg></span></button>
+      </div>
+      <p class="swipe-hint" aria-hidden="true">Swipe <i></i></p>
+    </div>
+  </section>
+
+  <!-- 5 · Shop by gear -->
+  <section class="section section--paper" id="gear">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="label">Kit up</p><h2>Shop by gear</h2></div>
+        <a class="link" href="#new-drop">Shop all gear <svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="grid grid--4">
+        <a class="gear-tile" href="#new-drop" data-gear="gloves"><div class="photo" data-caption="Gear photo"></div><span class="gear-tile__name">Gloves</span><span class="round-arrow"><svg><use href="#i-arrow"/></svg></span></a>
+        <a class="gear-tile" href="#new-drop" data-gear="jerseys"><div class="photo" data-caption="Gear photo"></div><span class="gear-tile__name">Jerseys</span><span class="round-arrow"><svg><use href="#i-arrow"/></svg></span></a>
+        <a class="gear-tile" href="#new-drop" data-gear="pants"><div class="photo" data-caption="Gear photo"></div><span class="gear-tile__name">Pants</span><span class="round-arrow"><svg><use href="#i-arrow"/></svg></span></a>
+        <a class="gear-tile" href="#new-drop" data-gear="accessories"><div class="photo" data-caption="Gear photo"></div><span class="gear-tile__name">Accessories</span><span class="round-arrow"><svg><use href="#i-arrow"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · New drop -->
+  <section class="section" id="new-drop">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="label label--volt">Drop 01</p><h2>New drop</h2></div>
+        <p class="filter-note" data-filter-note hidden>Showing <strong data-filter-name></strong> · <button class="link-btn" data-filter="all">Show all</button></p>
+      </div>
+      <div class="grid grid--4" data-products>
+        <!-- Product cards are rendered from PRODUCTS in js/blip.js (in WordPress: WooCommerce product loop) -->
+      </div>
+      <p class="empty" data-empty hidden>Nothing in this combo yet. More colourways drop soon.</p>
+    </div>
+  </section>
+
+  <!-- 7 · Story -->
+  <section class="section section--ink2" id="story">
+    <div class="wrap story">
+      <div class="photo story__photo" data-caption="Photo of us riding"></div>
+      <div class="story__text">
+        <p class="label label--volt">Our story</p>
+        <h2 class="story__title">Braap<br>responsibly.</h2>
+        <p class="lead">BLIP started on the track, not in a boardroom. We ride, we crash, we get back on, and we got tired of gear that only came in black.</p>
+        <p class="lead">So we made kit that fits properly, takes a beating, and comes in colours you actually want to be seen in.</p>
+        <p class="story__tag">Every colourway, every fit.</p>
+        <a class="btn btn--outline" href="#social">Ride with us</a>
+        <div class="signature" aria-hidden="true">
+          <span>BLIP</span>
+          <svg viewBox="0 0 300 30"><path d="M2 20H222L232 6L240 26L248 18H298" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · Waitlist -->
+  <section class="waitlist" id="waitlist">
+    <div class="wrap waitlist__inner">
+      <p class="label">Waitlist</p>
+      <h2>Get first dibs on Drop 01</h2>
+      <p class="lead">Join the waitlist and we’ll let you know before Drop 01 goes live, plus early access to new colourways.</p>
+      <form class="waitlist__form" data-waitlist novalidate>
+        <label class="sr-only" for="wl-email">Email address</label>
+        <input id="wl-email" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+        <button class="btn btn--dark" type="submit">Join</button>
+      </form>
+      <p class="waitlist__msg" data-waitlist-msg role="status" aria-live="polite"></p>
+      <p class="small">By joining you agree to receive emails from BLIP. We protect your info under POPIA, and you can unsubscribe anytime.</p>
+    </div>
+  </section>
+
+  <!-- 9 · Social -->
+  <section class="section" id="social">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="label label--volt">Tag us to get featured</p><h2>#SendItWithBlip</h2></div>
+        <a class="link" href="#social">@blipmoto <svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="grid grid--5 social">
+        <a class="social-tile" href="#social"><div class="photo" data-caption="Instagram post"></div><span class="social-tile__icon"><svg><use href="#i-instagram"/></svg></span></a>
+        <a class="social-tile" href="#social"><div class="photo" data-caption="TikTok post"></div><span class="social-tile__icon"><svg><use href="#i-tiktok"/></svg></span></a>
+        <a class="social-tile" href="#social"><div class="photo" data-caption="Instagram post"></div><span class="social-tile__icon"><svg><use href="#i-instagram"/></svg></span></a>
+        <a class="social-tile" href="#social"><div class="photo" data-caption="TikTok post"></div><span class="social-tile__icon"><svg><use href="#i-tiktok"/></svg></span></a>
+        <a class="social-tile" href="#social"><div class="photo" data-caption="Instagram post"></div><span class="social-tile__icon"><svg><use href="#i-instagram"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 10 · Footer -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div class="footer__brand">
+        <div class="badge badge--volt" role="img" aria-label="BLIP track badge">
+          <div class="badge__inner"><span class="badge__small">Braap responsibly</span><span class="badge__rule"></span><span class="badge__big">BLIP</span><span class="badge__rule"></span><span class="badge__small">Moto · Est. 2026</span></div>
+        </div>
+        <p class="muted">MX gear for South African riders. Braap responsibly. Send it.</p>
+      </div>
+      <div><p class="label label--volt">Shop</p><ul><li><a href="#new-drop">Shop all</a></li><li><a href="#gear">Gloves</a></li><li><a href="#gear">Jerseys</a></li><li><a href="#gear">Pants</a></li><li><a href="#gear">Accessories</a></li><li><a href="#colourways">Colourways</a></li></ul></div>
+      <div><p class="label label--volt">Help</p><ul><li><a href="#">Delivery &amp; returns</a></li><li><a href="#">Size guide</a></li><li><a href="#">Contact us</a></li><li><a href="#">FAQs</a></li></ul></div>
+      <div><p class="label label--volt">Follow</p><ul><li><a href="#social">Instagram</a></li><li><a href="#social">TikTok</a></li><li><a href="#story">Ride with us</a></li></ul></div>
+    </div>
+    <div class="footer__legal">
+      <p>© 2026 BLIP Moto. All rights reserved.</p>
+      <p class="footer__legal-links"><a href="#">POPIA privacy policy</a><a href="#">Terms &amp; conditions</a><a href="#">Cookie settings</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- Product quick view -->
+<div class="backdrop" data-backdrop hidden></div>
+<div class="sheet" data-quickview role="dialog" aria-modal="true" aria-labelledby="qv-name" hidden>
+  <button class="icon-btn sheet__close" aria-label="Close" data-close><svg><use href="#i-close"/></svg></button>
+  <div class="sheet__media"><div class="photo" data-qv-photo></div><span class="card__tag">New · Drop 01</span></div>
+  <div class="sheet__body">
+    <p class="label label--volt" data-qv-gear>Gloves</p>
+    <h2 class="sheet__name" id="qv-name" data-qv-name>Volt Race Glove</h2>
+    <p class="sheet__price" data-qv-price>R 549</p>
+    <div class="sheet__group">
+      <p class="sheet__legend">Colourway: <strong data-qv-colour>Volt</strong></p>
+      <div class="sheet__swatches" data-qv-swatches role="group" aria-label="Colourway"></div>
+    </div>
+    <div class="sheet__group">
+      <p class="sheet__legend">Size <button type="button" class="link-btn sheet__guide" data-size-guide>Size guide</button></p>
+      <div class="sizes" data-qv-sizes role="group" aria-label="Size"></div>
+      <p class="sheet__error" data-qv-error role="alert"></p>
+    </div>
+    <button type="button" class="btn btn--primary sheet__add" data-qv-add>Add to cart</button>
+    <ul class="sheet__notes">
+      <li>Free delivery over R1&nbsp;500</li>
+      <li>30-day exchanges on unworn gear</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Cart drawer -->
+<aside class="drawer" data-cart-drawer role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+  <div class="drawer__head">
+    <h2 id="cart-title" class="drawer__title">Your cart <span data-cart-total-count></span></h2>
+    <button class="icon-btn" aria-label="Close cart" data-close><svg><use href="#i-close"/></svg></button>
+  </div>
+  <div class="drawer__ship">
+    <p data-ship-msg>Add R1 500 more for free delivery</p>
+    <div class="drawer__bar"><i data-ship-bar></i></div>
+  </div>
+  <ul class="drawer__items" data-cart-items></ul>
+  <div class="drawer__empty" data-cart-empty>
+    <p class="drawer__empty-title">Your cart is empty</p>
+    <p class="muted">Pick a colourway and send it.</p>
+    <a class="btn btn--outline" href="#new-drop" data-close>Shop the drop</a>
+  </div>
+  <div class="drawer__foot" data-cart-foot>
+    <p class="drawer__row"><span>Subtotal</span><strong data-cart-subtotal>R 0</strong></p>
+    <p class="small muted">Delivery and VAT calculated at checkout.</p>
+    <button type="button" class="btn btn--primary" data-checkout>Checkout</button>
+  </div>
+</aside>
+
+<div class="toast" data-toast role="status" aria-live="polite"></div>
+
+<script src="js/blip.js"></script>
+<!-- Motion: GSAP + ScrollTrigger for scroll animation, Lenis for smooth scrolling. Page still works if these fail to load. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+<script src="js/motion.js" defer></script>
+</body>
+</html>
