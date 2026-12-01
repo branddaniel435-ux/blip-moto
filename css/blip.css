@@ -713,3 +713,7 @@ html[data-accent="neon"]        { --accent: var(--hot-pink); }
 /* Story: night-arena backflip loop, framed on the riders */
 .story__photo { background-color: #05060a; background-position: 52% 35%; }
 .story__photo .tile-video { object-position: 52% 35%; }
+
+/* Safety net: animations that start off-edge must never make the page scroll sideways */
+html { overflow-x: hidden; }
+@supports (overflow: clip) { html, body { overflow-x: clip; } }

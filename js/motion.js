@@ -230,7 +230,7 @@
   // Speed entrance: tiles come in slanted with a short motion blur, like the wordmark
   const stagger = (sel, extra = {}) => $$(sel).forEach(grid => {
     gsap.from(grid.children, {
-      x: -90, skewX: -14, opacity: 0, filter: 'blur(10px)', duration: 1.1, stagger: .07, ease: 'expo.out',
+      x: -90, skewX: -14, transformOrigin: '0% 0%', opacity: 0, filter: 'blur(10px)', duration: 1.1, stagger: .07, ease: 'expo.out',
       clearProps: 'transform,opacity,filter',
       scrollTrigger: { trigger: grid, start: 'top 88%' }, ...extra
     });
