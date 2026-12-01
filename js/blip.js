@@ -22,10 +22,10 @@
     { name: 'Moto Jersey',  gear: 'jerseys',     price: 899,  colours: ['neon', 'ultraviolet'],              img: 'media/prod-4.jpg' },
     { name: 'Trail Glove',  gear: 'gloves',      price: 449,  colours: ['classic', 'ultraviolet', 'neon'],   img: 'media/prod-5.jpg' },
     { name: 'Race Pant',    gear: 'pants',       price: 1399, colours: ['volt', 'classic'],                  img: 'media/prod-6.jpg' },
-    { name: 'Moto Cap',     gear: 'accessories', price: 349,  colours: ['volt', 'rose', 'classic'],          img: 'media/prod-7.jpg' },
-    { name: 'Goggle Strap', gear: 'accessories', price: 199,  colours: ['stealth', 'neon', 'rose'],          img: 'media/prod-8.jpg' },
+    { name: 'Race Goggles', gear: 'accessories', price: 699,  colours: ['volt', 'rose', 'classic'],          img: 'media/prod-7.jpg' },
+    { name: 'MX Helmet',    gear: 'accessories', price: 3999, colours: ['stealth', 'neon', 'rose'],          img: 'media/prod-8.jpg' },
   ];
-  // Stock riding frames stand in for product photos; the colourway tint sits on top
+  // Free-licence stock gear photos (Pexels/Unsplash) stand in for BLIP product shots; the colourway tint sits on top
   const shot = (p, c) => `linear-gradient(135deg, ${COLOURWAYS[c].tint}, transparent 65%), url(${p.img}) center / cover no-repeat`;
 
   const GEAR_LABEL = { gloves: 'Gloves', jerseys: 'Jerseys', pants: 'Pants', accessories: 'Accessories' };
