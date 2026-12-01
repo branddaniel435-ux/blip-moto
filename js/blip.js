@@ -16,14 +16,14 @@
   };
 
   const PRODUCTS = [
-    { name: 'Race Glove',   gear: 'gloves',      price: 549,  colours: ['volt', 'stealth', 'rose'],          img: 'media/prod-1.jpg' },
-    { name: 'Pro Jersey',   gear: 'jerseys',     price: 899,  colours: ['stealth', 'classic', 'ultraviolet'], img: 'media/prod-2.jpg' },
-    { name: 'Flex Pant',    gear: 'pants',       price: 1499, colours: ['rose', 'stealth', 'neon'],          img: 'media/prod-3.jpg' },
-    { name: 'Moto Jersey',  gear: 'jerseys',     price: 899,  colours: ['neon', 'ultraviolet'],              img: 'media/prod-4.jpg' },
-    { name: 'Trail Glove',  gear: 'gloves',      price: 449,  colours: ['classic', 'ultraviolet', 'neon'],   img: 'media/prod-5.jpg' },
-    { name: 'Race Pant',    gear: 'pants',       price: 1399, colours: ['volt', 'classic'],                  img: 'media/prod-6.jpg' },
-    { name: 'Race Goggles', gear: 'accessories', price: 699,  colours: ['volt', 'rose', 'classic'],          img: 'media/prod-7.jpg' },
-    { name: 'MX Helmet',    gear: 'accessories', price: 3999, colours: ['stealth', 'neon', 'rose'],          img: 'media/prod-8.jpg' },
+    { name: 'Race Glove',   gear: 'gloves',      price: 549,  colours: ['volt', 'stealth', 'rose'],          img: 'media/product-1.jpg' },
+    { name: 'Pro Jersey',   gear: 'jerseys',     price: 899,  colours: ['stealth', 'classic', 'ultraviolet'], img: 'media/product-2.jpg' },
+    { name: 'Flex Pant',    gear: 'pants',       price: 1499, colours: ['rose', 'stealth', 'neon'],          img: 'media/product-3.jpg' },
+    { name: 'Moto Jersey',  gear: 'jerseys',     price: 899,  colours: ['neon', 'ultraviolet'],              img: 'media/product-4.jpg' },
+    { name: 'Trail Glove',  gear: 'gloves',      price: 449,  colours: ['classic', 'ultraviolet', 'neon'],   img: 'media/product-5.jpg' },
+    { name: 'Race Pant',    gear: 'pants',       price: 1399, colours: ['volt', 'classic'],                  img: 'media/product-6.jpg' },
+    { name: 'Race Goggles', gear: 'accessories', price: 699,  colours: ['volt', 'rose', 'classic'],          img: 'media/product-7.jpg' },
+    { name: 'MX Helmet',    gear: 'accessories', price: 3999, colours: ['stealth', 'neon', 'rose'],          img: 'media/product-8.jpg' },
   ];
   // Free-licence stock gear photos (Pexels/Unsplash) stand in for BLIP product shots; the colourway tint sits on top
   const shot = (p, c) => `linear-gradient(135deg, ${COLOURWAYS[c].tint}, transparent 65%), url(${p.img}) center / cover no-repeat`;

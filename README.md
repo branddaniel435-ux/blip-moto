@@ -38,7 +38,7 @@ If they fail to load, or the visitor has "reduce motion" turned on, the page sti
 ## Placeholders to replace before launch
 | Item | Where |
 |---|---|
-| **Gear tile + product photos (stock)**. Free-licence photos from Pexels (5803460, 5803532, 5803147, 5803151, 34406855; Pexels License) and Unsplash (grey MX jersey by John Rodriguez, helmet+goggles rider and helmet on table by Jordan Andrews; Unsplash License). Some show other brands' logos (100%, Fasthouse, Alpinestars), so replace them with BLIP's own product shots before launch | `media/gear-*.jpg`, `media/prod-*.jpg`, image paths in `PRODUCTS` in `js/blip.js` |
+| **Gear tile + product photos (stock)**. Free-licence photos from Pexels (5803460, 5803532, 5803147, 5803151, 34406855; Pexels License) and Unsplash (grey MX jersey by John Rodriguez, helmet+goggles rider and helmet on table by Jordan Andrews; Unsplash License). Some show other brands' logos (100%, Fasthouse, Alpinestars), so replace them with BLIP's own product shots before launch | `media/gear-photo-*.jpg`, `media/product-*.jpg`, image paths in `PRODUCTS` in `js/blip.js` |
 | **Hero riding reel (stock clips)**. The kit says real riding footage only, so swap in BLIP's own. Current clips: Pixabay 213622 (jump), 211534 (roost), 10797 (track), 166865 (sunset), all under the Pixabay Content License; Mixkit 43095 (dirt) and 43103 (wheelie) under the Mixkit Free License | Save each as `media/reel-<name>.mp4` plus a `.jpg` still, then list the names in `REELS` in `js/motion.js` (separate desktop and phone playlists; phones suit vertical clips). Keep clips 5–8 s, muted, 720p, about 2 MB or less |
 | Free-delivery amount (R1 500) | announcement bar, `index.html` |
 | Product names, prices, colourways | `PRODUCTS` in `js/blip.js` |
