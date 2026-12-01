@@ -16,15 +16,17 @@
   };
 
   const PRODUCTS = [
-    { name: 'Race Glove',   gear: 'gloves',      price: 549,  colours: ['volt', 'stealth', 'rose'] },
-    { name: 'Pro Jersey',   gear: 'jerseys',     price: 899,  colours: ['stealth', 'classic', 'ultraviolet'] },
-    { name: 'Flex Pant',    gear: 'pants',       price: 1499, colours: ['rose', 'stealth', 'neon'] },
-    { name: 'Moto Jersey',  gear: 'jerseys',     price: 899,  colours: ['neon', 'ultraviolet'] },
-    { name: 'Trail Glove',  gear: 'gloves',      price: 449,  colours: ['classic', 'ultraviolet', 'neon'] },
-    { name: 'Race Pant',    gear: 'pants',       price: 1399, colours: ['volt', 'classic'] },
-    { name: 'Moto Cap',     gear: 'accessories', price: 349,  colours: ['volt', 'rose', 'classic'] },
-    { name: 'Goggle Strap', gear: 'accessories', price: 199,  colours: ['stealth', 'neon', 'rose'] },
+    { name: 'Race Glove',   gear: 'gloves',      price: 549,  colours: ['volt', 'stealth', 'rose'],          img: 'media/prod-1.jpg' },
+    { name: 'Pro Jersey',   gear: 'jerseys',     price: 899,  colours: ['stealth', 'classic', 'ultraviolet'], img: 'media/prod-2.jpg' },
+    { name: 'Flex Pant',    gear: 'pants',       price: 1499, colours: ['rose', 'stealth', 'neon'],          img: 'media/prod-3.jpg' },
+    { name: 'Moto Jersey',  gear: 'jerseys',     price: 899,  colours: ['neon', 'ultraviolet'],              img: 'media/prod-4.jpg' },
+    { name: 'Trail Glove',  gear: 'gloves',      price: 449,  colours: ['classic', 'ultraviolet', 'neon'],   img: 'media/prod-5.jpg' },
+    { name: 'Race Pant',    gear: 'pants',       price: 1399, colours: ['volt', 'classic'],                  img: 'media/prod-6.jpg' },
+    { name: 'Moto Cap',     gear: 'accessories', price: 349,  colours: ['volt', 'rose', 'classic'],          img: 'media/prod-7.jpg' },
+    { name: 'Goggle Strap', gear: 'accessories', price: 199,  colours: ['stealth', 'neon', 'rose'],          img: 'media/prod-8.jpg' },
   ];
+  // Stock riding frames stand in for product photos; the colourway tint sits on top
+  const shot = (p, c) => `linear-gradient(135deg, ${COLOURWAYS[c].tint}, transparent 65%), url(${p.img}) center / cover no-repeat`;
 
   const GEAR_LABEL = { gloves: 'Gloves', jerseys: 'Jerseys', pants: 'Pants', accessories: 'Accessories' };
   const rand = n => 'R ' + n.toLocaleString('en-ZA').replace(/,/g, ' ');
@@ -53,7 +55,7 @@
       <article class="card" data-index="${i}" data-gear="${p.gear}" data-colours="${p.colours.join(' ')}">
         <div class="card__img">
           <span class="card__tag">New · Drop 01</span>
-          <div class="photo" data-caption="${COLOURWAYS[cw].label} ${p.name} photo"></div>
+          <div class="photo has-media" role="img" aria-label="${COLOURWAYS[cw].label} ${p.name}"></div>
           <button type="button" class="btn btn--primary card__add" aria-label="Quick add ${COLOURWAYS[cw].label} ${p.name}">Quick add</button>
         </div>
         <h3 class="card__name">${COLOURWAYS[cw].label} ${p.name}</h3>
@@ -72,8 +74,8 @@
     $('.card__name', card).textContent = `${label} ${p.name}`;
     $('.card__add', card).setAttribute('aria-label', `Quick add ${label} ${p.name}`);
     const photo = $('.photo', card);
-    photo.dataset.caption = `${label} ${p.name} photo`;
-    photo.style.background = `linear-gradient(135deg, ${COLOURWAYS[c].tint}, transparent 70%), linear-gradient(135deg,#333338,#1a1a1c)`;
+    photo.setAttribute('aria-label', `${label} ${p.name}`);
+    photo.style.background = shot(p, c);
     $$('.card__dots button', card).forEach(b => b.setAttribute('aria-pressed', b.dataset.colour === c));
     card.dataset.active = c;
   }
@@ -127,8 +129,8 @@
     $('[data-qv-price]', qv).textContent = rand(p.price);
     $('[data-qv-colour]', qv).textContent = cw.label;
     const ph = $('[data-qv-photo]', qv);
-    ph.dataset.caption = `${cw.label} ${p.name} photo`;
-    ph.style.background = `linear-gradient(135deg, ${cw.tint}, transparent 70%), linear-gradient(135deg,#333338,#1a1a1c)`;
+    ph.classList.add('has-media');
+    ph.style.background = shot(p, qvState.colour);
     $('[data-qv-swatches]', qv).innerHTML = p.colours.map(c =>
       `<button type="button" style="background:${COLOURWAYS[c].dot}" aria-label="${COLOURWAYS[c].label}" aria-pressed="${c === qvState.colour}" data-colour="${c}"></button>`).join('');
     const soldOut = p.gear === 'accessories' ? [] : [SIZES[p.gear][(qvState.index + 4) % SIZES[p.gear].length]];
@@ -186,7 +188,7 @@
     $('[data-cart-total-count]').textContent = count ? `(${count})` : '';
     $('[data-cart-items]').innerHTML = cart.map(it => `
       <li class="line" data-key="${it.key}">
-        <div class="photo line__img" style="background:linear-gradient(135deg, ${COLOURWAYS[it.colour].tint}, transparent 70%), linear-gradient(135deg,#333338,#1a1a1c)"></div>
+        <div class="photo line__img" style="background:${shot(PRODUCTS[it.index], it.colour)}"></div>
         <div class="line__info">
           <p class="line__name">${itemName(it)}</p>
           <p class="line__meta">Size ${it.size}</p>
@@ -309,7 +311,7 @@
   $('[data-menu-close]', menu).addEventListener('click', () => closeMenu(true));
   $$('a', menu).forEach(a => a.addEventListener('click', () => closeMenu()));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(true); });
-  window.matchMedia('(min-width: 761px)').addEventListener('change', e => { if (e.matches) closeMenu(); });
+  window.matchMedia('(min-width: 1101px)').addEventListener('change', e => { if (e.matches) closeMenu(); });
 
   // ---- Waitlist form (prototype: no data is sent anywhere)
   const form = $('[data-waitlist]');
@@ -339,6 +341,18 @@
     }
   });
   form.email.addEventListener('input', () => form.email.removeAttribute('aria-invalid'));
+
+  // ---- Tile video loops: load and play only while on screen (saves data on phones)
+  const loops = $$('video[data-autoplay]');
+  if (loops.length && !reduceMotion && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => entries.forEach(({ target: v, isIntersecting }) => {
+      if (isIntersecting) {
+        if (!v.src) { v.src = v.dataset.src; v.addEventListener('playing', () => v.classList.add('is-playing'), { once: true }); }
+        v.play().catch(() => {});
+      } else v.pause();
+    }), { rootMargin: '150px 0px' });
+    loops.forEach(v => io.observe(v));
+  }
 
   // Search / account are not in scope for the prototype
   $$('[aria-label="Search"], [aria-label="Account"]').forEach(b =>

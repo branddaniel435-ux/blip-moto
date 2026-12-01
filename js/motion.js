@@ -23,6 +23,8 @@
   };
   const NAMES = { 'jump-portrait': 'Send it', roost: 'Roost', dirt: 'Full throttle', track: 'Track day', wheelie: 'Wheelie', sunset: 'Golden hour' };
   const FADE = 0.9; // seconds of crossfade
+  // Phones and portrait tablets get the vertical-first playlist
+  const tallScreen = window.matchMedia('(max-width: 760px), (orientation: portrait) and (max-width: 1100px)');
   const vids = $$('[data-hero-video]');
   const toggle = $('[data-video-toggle]');
   const bars = $('[data-reel-bars]');
@@ -73,7 +75,7 @@
     }, FADE * 1000);
   }
   function build() {
-    reel.list = isMobile() ? REELS.mobile : REELS.desktop;
+    reel.list = tallScreen.matches ? REELS.mobile : REELS.desktop;
     reel.i = 0; reel.a = 0;
     bars.innerHTML = reel.list.map((n, k) => `<button type="button" aria-label="Play clip ${k + 1}: ${NAMES[n]}"><i></i></button>`).join('');
     vids[0].src = src(reel.list[0]); vids[0].poster = `media/reel-${reel.list[0]}.jpg`;
@@ -92,7 +94,7 @@
     // Save data/battery: pause when the hero is off screen
     new IntersectionObserver(([e]) => { reel.onScreen = e.isIntersecting; reel.onScreen ? play() : stop(); }).observe($('[data-hero]'));
     // Switch playlist when crossing the phone breakpoint
-    window.matchMedia('(max-width: 760px)').addEventListener('change', () => { stop(); build(); });
+    tallScreen.addEventListener('change', () => { stop(); build(); });
   }
 
   const intro = $('[data-intro]');
